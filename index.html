@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sesuatu Sedang Disiapkan...</title>
+  <!-- Font Lucu & Ekspresif -->
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Shrikhand&display=swap" rel="stylesheet">
+  <!-- Tone.js untuk Efek Suara Lucu -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef2f6;
+      --bg-pattern: #d8e1eb;
+      --paper: #ffffff;
+      --ink: #1e293b;
+      --rose: #3b82f6;
+      --rose-dark: #2563eb;
+      --leaf: #0d9488;
+      --sun: #f59e0b;
+      box-sizing: border-box;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0f172a;
+        --bg-pattern: #1e293b;
+        --paper: #1e293b;
+        --ink: #f1f5f9;
+        --rose: #38bdf8;
+        --rose-dark: #0284c7;
+        --leaf: #2dd4bf;
+        --sun: #fbbf24;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-pattern) 2px, transparent 2px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: 'Gaegu', cursive;
+      font-size: 22px;
+      line-height: 1.4;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      width: min(100%, 460px);
+      margin: auto;
+    }
+
+    h1 {
+      font-family: 'Shrikhand', serif;
+      font-weight: 400;
+      font-size: clamp(28px, 8vw, 42px);
+      line-height: 1.15;
+      color: var(--rose);
+      margin-bottom: 14px;
+      text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Maskot Karakter Misterius */
+    .maskot-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .maskot {
+      font-size: 64px;
+      line-height: 1;
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .maskot.lompat {
+      animation: lompat 0.45s ease;
+    }
+
+    @keyframes lompat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-16px) scale(1.15) rotate(-6deg); }
+      75% { transform: translateY(-4px) scale(0.95) rotate(5deg); }
+    }
+
+    .balon-kata {
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 6px 16px;
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 8px;
+      box-shadow: 3px 3px 0 var(--ink);
+      max-width: 320px;
+    }
+
+    /* Amplop Tersegel Rapat (Tidak Bisa Dibuka) */
+    .amplop-wrapper {
+      margin: 22px auto 24px;
+      width: 260px;
+      height: 170px;
+      position: relative;
+    }
+
+    .amplop {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border-radius: 16px;
+      background: var(--rose);
+      border: 3px solid var(--ink);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 8px 0 var(--ink);
+      animation: goyang 2.4s infinite ease-in-out;
+      transition: transform 0.15s;
+    }
+
+    .amplop:active {
+      transform: scale(0.96);
+    }
+
+    .amplop.terkunci {
+      animation: getar 0.38s ease-in-out;
+    }
+
+    @keyframes getar {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-10px) rotate(-4deg); }
+      40% { transform: translateX(10px) rotate(4deg); }
+      60% { transform: translateX(-8px) rotate(-2deg); }
+      80% { transform: translateX(8px) rotate(2deg); }
+    }
+
+    .amplop::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 42% 0;
+      background: var(--paper);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 3px solid var(--ink);
+      z-index: 2;
+    }
+
+    .amplop::after {
+      content: "";
+      position: absolute;
+      inset: 40% 0 0 0;
+      background: var(--rose-dark);
+      clip-path: polygon(0 100%, 50% 20%, 100% 100%);
+      opacity: 0.45;
+      z-index: 1;
+    }
+
+    /* Segel Gembok Rahasia */
+    .segel {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -42%);
+      width: 60px;
+      height: 60px;
+      background: var(--sun);
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      z-index: 3;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    @keyframes goyang {
+      0%, 70%, 100% { transform: rotate(0deg); }
+      78% { transform: rotate(-4deg); }
+      86% { transform: rotate(4deg); }
+    }
+
+    /* Kartu Clue / Petunjuk Misterius */
+    .kartu-clue {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 6px 6px 0 var(--leaf);
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .badge-status {
+      display: inline-block;
+      background: var(--sun);
+      color: #1e293b;
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      padding: 2px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-box {
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      height: 16px;
+      padding: 2px;
+      margin: 10px 0 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 85%;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--rose),
+        var(--rose) 10px,
+        var(--sun) 10px,
+        var(--sun) 20px
+      );
+      border-radius: 99px;
+      animation: geser-garis 1.5s linear infinite;
+    }
+
+    @keyframes geser-garis {
+      from { background-position: 0 0; }
+      to { background-position: 28px 0; }
+    }
+
+    /* Partikel Hati & Tanda Tanya Melayang */
+    .f {
+      position: fixed;
+      top: -60px;
+      pointer-events: none;
+      z-index: 1;
+      animation: jatuh linear infinite;
+    }
+
+    @keyframes jatuh {
+      to {
+        transform: translate(var(--x), 115vh) rotate(360deg);
+      }
+    }
+
+    .pop-clue {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      font-size: 26px;
+      font-weight: 700;
+      animation: melayang-atas 1.2s ease-out forwards;
+    }
+
+    @keyframes melayang-atas {
+      0% { transform: translate(-50%, 0) scale(0.7); opacity: 1; }
+      100% { transform: translate(-50%, -70px) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <div class="maskot-box">
+      <div class="maskot" id="maskot">📦🔍</div>
+      <div class="balon-kata" id="balon">Arsip rahasia ditemukan. Akses masih dibatasi.</div>
+    </div>
+
+    <h1>File Terkunci</h1>
+
+    <div class="amplop-wrapper">
+      <button class="amplop" id="amplop-kunci" aria-label="Amplop terkunci">
+        <div class="segel" id="ikon-segel">🔒</div>
+      </button>
+    </div>
+
+    <div class="kartu-clue">
+      <div class="badge-status">⏳ STATUS: ENKRIPSI AKTIF</div>
+      <p id="teks-clue" style="font-size: 20px; font-weight: 700;">
+        Berkas ini belum bisa dibuka sekarang.
+      </p>
+      <div class="progress-box">
+        <div class="progress-fill" id="bar-persiapan"></div>
+      </div>
+      <p style="font-size: 16px; opacity: 0.85;" id="persen-teks">
+        Proses dekripsi file: 85% (menunggu jadwal rilis)
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    // Efek suara lucu saat mencoba membuka amplop terkunci
+    let synth = null;
+    function suaraTerkunci() {
+      if (typeof Tone === 'undefined') return;
+      try {
+        if (Tone.context.state !== 'running') Tone.start();
+        if (!synth) {
+          synth = new Tone.Synth({
+            oscillator: { type: "triangle" },
+            envelope: { attack: 0.01, decay: 0.1, sustain: 0.02, release: 0.15 }
+          }).toDestination();
+          synth.volume.value = -8;
+        }
+        const now = Tone.now();
+        synth.triggerAttackRelease("E4", "32n", now);
+        synth.triggerAttackRelease("C4", "16n", now + 0.08);
+      } catch (e) {}
+    }
+
+    // Respon sistem singkat tanpa memberikan petunjuk apa pun
+    const responTerkunci = [
+      { emoji: "🤖🔒", balon: "Akses ditolak! File masih dikunci." },
+      { emoji: "🛡️🚫", balon: "Belum waktunya dibuka." },
+      { emoji: "⏳🔐", balon: "Sabar ya, sistem masih mengunci berkas ini." },
+      { emoji: "😎🔒", balon: "Gembok aktif. Tetap tidak bisa dibuka sekarang." }
+    ];
+
+    let jumlahKetuk = 0;
+
+    $("amplop-kunci").onclick = (e) => {
+      suaraTerkunci();
+
+      // Animasi amplop bergetar karena terkunci
+      const amplop = $("amplop-kunci");
+      amplop.classList.remove("terkunci");
+      void amplop.offsetWidth;
+      amplop.classList.add("terkunci");
+
+      // Efek ikon gembok melayang di posisi klik
+      const pop = document.createElement("span");
+      pop.className = "pop-clue";
+      pop.textContent = ["🔒", "🚫", "⏳", "🔐"][jumlahKetuk % 4];
+      const rect = amplop.getBoundingClientRect();
+      pop.style.left = (rect.left + rect.width / 2) + "px";
+      pop.style.top = (rect.top + 30) + "px";
+      document.body.append(pop);
+      setTimeout(() => pop.remove(), 1200);
+
+      // Update ekspresi maskot tanpa membocorkan petunjuk
+      const data = responTerkunci[jumlahKetuk % responTerkunci.length];
+      const maskot = $("maskot");
+      maskot.textContent = data.emoji;
+      maskot.classList.remove("lompat");
+      void maskot.offsetWidth;
+      maskot.classList.add("lompat");
+
+      $("balon").textContent = data.balon;
+
+      jumlahKetuk++;
+      const persen = Math.min(85 + jumlahKetuk * 3, 99);
+      $("bar-persiapan").style.width = persen + "%";
+      $("persen-teks").textContent = `Proses dekripsi file: ${persen}% (menunggu jadwal rilis)`;
+    };
+
+    // Partikel misterius netral melayang di latar belakang (tanpa hati/bunga pink)
+    const simbol = ["❓", "📦", "🔒", "✨", "🗝️", "📄"];
+    const acak = (min, max) => min + Math.random() * (max - min);
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement("span");
+      el.className = "f";
+      el.textContent = simbol[i % simbol.length];
+      el.setAttribute("aria-hidden", "true");
+      el.style.cssText = `
+        left: ${acak(0, 96)}vw;
+        font-size: ${acak(18, 30)}px;
+        --x: ${acak(-70, 70)}px;
+        animation-duration: ${acak(8, 15)}s;
+        animation-delay: -${acak(0, 15)}s;
+      `;
+      document.body.append(el);
+    }
+  </script>
+</body>
+</html>
